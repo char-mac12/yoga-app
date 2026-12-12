@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yoga flow practice</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F2F4F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1514" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Yoga">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap" id="app">
+  <header class="top">
+    <h1 id="title">Flows</h1>
+    <span class="store-chip" id="chip"><i></i><span>On this device</span></span>
+    <button class="icon-btn" id="bSettings" aria-label="Backup and settings"><i data-ic="gear"></i></button>
+  </header>
+  <main>
+    <div class="resume" id="resumeBar" hidden></div>
+    <section id="v-flows" aria-label="Flow library">
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search flows, tags, body areas" aria-label="Search flows" autocomplete="off">
+        <div class="seg" id="kindSeg" role="group" aria-label="Flow type">
+          <button type="button" data-k="all" class="on">All</button>
+          <button type="button" data-k="standalone">Standalone</button>
+          <button type="button" data-k="transition">Transitions</button>
+        </div>
+        <div class="row2">
+          <select id="fCat" aria-label="Category"></select>
+          <select id="fArea" aria-label="Body area"></select></div><div class="row2"><select id="fEq" aria-label="Equipment"></select><button type="button" class="btn" id="favOnly" aria-pressed="false">Favourites only</button>
+        </div>
+      </div>
+      <div class="list" id="flowList"></div>
+    </section>
+    <section id="v-routines" aria-label="Routines" hidden><button class="btn pri" id="buildBtn" type="button" style="width:100%;margin-bottom:12px">Build me a routine</button><div class="list" id="routineList"></div></section>
+    <section id="v-history" aria-label="History" hidden><div id="histTop"></div><div id="histList"></div></section>
+  </main>
+  <button class="fab" id="fab" type="button"><i data-ic="plus"></i><span id="fabLabel">New flow</span></button>
+</div>
+<nav class="tabs" aria-label="Sections"><div class="in">
+  <button type="button" data-t="flows" aria-current="page"><i data-ic="flow"></i>Flows</button>
+  <button type="button" data-t="routines"><i data-ic="routine"></i>Routines</button>
+  <button type="button" data-t="history"><i data-ic="history"></i>History</button>
+</div></nav>
+
+<datalist id="dlPos"></datalist><datalist id="dlCat"></datalist>
+
+<div class="ov" id="ovDetail" hidden>
+  <div class="ov-head"><button class="icon-btn" data-close="ovDetail" aria-label="Close"><i data-ic="x"></i></button><h2 id="dName"></h2><button class="icon-btn" id="dEdit" aria-label="Edit flow"><i data-ic="edit"></i></button></div>
+  <div class="ov-body"><div class="ov-in" id="dBody"></div></div>
+  <div class="ov-foot"><button class="btn pri" id="dPlay"><i data-ic="play"></i>Practise now</button></div>
+</div>
+
+<div class="ov" id="ovFlow" hidden>
+  <div class="ov-head"><button class="btn ghost" id="feCancel">Cancel</button><h2 id="feTitle">New flow</h2><button class="btn pri" id="feSave">Save</button></div>
+  <div class="ov-body"><div class="ov-in">
+    <label class="f">Name<input id="fName" type="text" autocomplete="off" placeholder="e.g. Floor to standing opening flow"></label>
+    <label class="f">Description<textarea id="fDesc" rows="2" placeholder="What this flow is for"></textarea></label>
+    <div><div class="sum" style="margin-bottom:6px">TYPE</div><div class="seg" id="fKind"><button type="button" data-k="standalone" class="on">Standalone</button><button type="button" data-k="transition">Transition</button></div></div>
+    <div class="row2">
+      <label class="f">Starts in<input id="fStart" list="dlPos" type="text" autocomplete="off" placeholder="Seated"></label>
+      <label class="f">Ends in<input id="fEnd" list="dlPos" type="text" autocomplete="off" placeholder="Standing"></label>
+    </div>
+    <label class="f">Category<input id="fCat2" list="dlCat" type="text" autocomplete="off" placeholder="Warm-up"></label>
+    <div><div class="sum" style="margin-bottom:8px">BODY AREAS</div><div class="chips" id="fAreas"></div></div>
+    <div><div class="sum" style="margin-bottom:8px">EQUIPMENT</div><div class="chips" id="fEquip"></div></div>
+    <label class="f">Tags (comma separated)<input id="fTags" type="text" autocomplete="off" placeholder="morning, gentle"></label>
+    <div><div class="sum" style="margin-bottom:8px">MOVEMENTS, IN ORDER</div><div class="sortable" id="fMoves" style="display:flex;flex-direction:column;gap:10px"></div></div>
+    <button class="btn" id="fAdd" type="button"><i data-ic="plus"></i>Add movement</button>
+    <div class="err" id="fErr" role="alert"></div>
+    <div class="row2" id="fExtra">
+      <button class="btn" id="fDup" type="button"><i data-ic="copy"></i>Duplicate</button>
+      <button class="btn danger" id="fDel" type="button"><i data-ic="trash"></i>Delete</button>
+    </div>
+  </div></div>
+</div>
+
+<div class="ov" id="ovRoutine" hidden>
+  <div class="ov-head"><button class="btn ghost" id="reCancel">Cancel</button><h2 id="reTitle">New routine</h2><button class="btn pri" id="reSave">Save</button></div>
+  <div class="ov-body"><div class="ov-in">
+    <div class="col-a">
+      <label class="f">Name<input id="rName" type="text" autocomplete="off" placeholder="e.g. Morning wake-up"></label>
+      <label class="f">Notes<textarea id="rNotes" rows="2" placeholder="Optional"></textarea></label>
+      <div class="sum" id="rSum"></div>
+      <div class="hint" id="rNote"></div>
+      <div id="rMap"></div>
+      <div class="sortable" id="rItems"></div>
+      <button class="btn only-narrow" id="rAddBtn" type="button"><i data-ic="plus"></i>Add flow</button>
+      <button class="btn" id="rShuffle" type="button" hidden>Shuffle a new draft</button>
+      <button class="btn" id="rQuick" type="button"><i data-ic="plus"></i>Add a quick exercise</button>
+      <div class="card card-pad set-sec" id="rCalBox" hidden>
+        <h3>Calendar reminder</h3>
+        <p class="hint">Download a calendar event that repeats on the days you pick, with an alert 10 minutes before. Open the file to add it to your calendar.</p>
+        <label class="f">Time<input id="cTime" type="time" value="07:00"></label>
+        <div class="chips" id="cDays"></div>
+        <button class="btn" id="cGo" type="button">Download calendar file</button>
+      </div>
+      <div class="err" id="rErr" role="alert"></div>
+      <div class="row2" id="rExtra">
+        <button class="btn" id="rPlay" type="button"><i data-ic="play"></i>Play</button>
+        <button class="btn danger" id="rDel" type="button"><i data-ic="trash"></i>Delete</button>
+      </div>
+    </div>
+    <div class="sheet-bg" id="pkBg"></div>
+    <section class="pick" id="pick" aria-label="Add flows from the library">
+      <div style="display:flex;align-items:center;gap:8px"><h3 style="flex:1;font-size:18px">Add from library</h3><button class="btn only-narrow" id="pkDone" type="button">Done</button></div>
+      <input id="pQ" type="search" placeholder="Search flows" aria-label="Search flows to add" autocomplete="off">
+      <div class="seg" id="pKind"><button type="button" data-k="all" class="on">All</button><button type="button" data-k="standalone">Standalone</button><button type="button" data-k="transition">Transitions</button></div>
+      <p class="hint only-wide">Drag a flow into the routine, or tap +.</p>
+      <div class="pick-list" id="pList"></div>
+    </section>
+  </div></div>
+</div>
+
+<div class="ov prac" id="ovPrac" hidden></div>
+
+<div class="ov" id="ovBuild" hidden>
+  <div class="ov-head"><button class="icon-btn" data-close="ovBuild" aria-label="Close"><i data-ic="x"></i></button><h2>Build a routine</h2><span style="width:44px"></span></div>
+  <div class="ov-body"><div class="ov-in">
+    <div><div class="sum" style="margin-bottom:8px">LENGTH</div><div class="seg" id="bLen"><button type="button" data-m="10">10 min</button><button type="button" data-m="15" class="on">15 min</button><button type="button" data-m="20">20 min</button><button type="button" data-m="30">30 min</button><button type="button" data-m="45">45 min</button></div></div>
+    <div><div class="sum" style="margin-bottom:8px">FOCUS</div><div class="seg" id="bFocus"><button type="button" data-f="balanced" class="on">Balanced</button><button type="button" data-f="neglected">Neglected</button><button type="button" data-f="areas">Pick areas</button></div><p class="hint" id="bHint" style="margin-top:8px"></p></div>
+    <div class="chips" id="bAreas" hidden></div>
+    <div class="row2"><label class="f">Start in<select id="bStart"></select></label><label class="f">Finish with<select id="bEnd"></select></label></div>
+    <div class="err" id="bErr" role="alert"></div>
+  </div></div>
+  <div class="ov-foot"><button class="btn pri" id="bGo" type="button">Build routine</button></div>
+</div>
+
+<div class="ov" id="ovQuick" hidden>
+  <div class="ov-head"><button class="icon-btn" data-close="ovQuick" aria-label="Close"><i data-ic="x"></i></button><h2>Quick exercise</h2><span style="width:44px"></span></div>
+  <div class="ov-body"><div class="ov-in">
+    <p class="hint">Adds one exercise to this routine and saves it to your library, so you can use it again.</p>
+    <label class="f">Name<input id="qName" type="text" autocomplete="off" placeholder="e.g. Wrist stretches"></label>
+    <label class="f">Instructions<textarea id="qText" rows="3" placeholder="What to do"></textarea></label>
+    <div class="row2"><label class="f">Seconds<input id="qSecs" type="number" min="5" step="5" inputmode="numeric" value="30"></label><label class="f">Position<input id="qPos" list="dlPos" type="text" autocomplete="off" placeholder="Seated"></label></div>
+    <label style="display:flex;align-items:center;gap:10px;font-size:15px"><input type="checkbox" id="qSides" style="width:22px;height:22px;min-height:0;padding:0">Do each side</label>
+    <div><div class="sum" style="margin-bottom:8px">BODY AREAS</div><div class="chips" id="qAreas"></div></div>
+    <div class="err" id="qErr" role="alert"></div>
+  </div></div>
+  <div class="ov-foot"><button class="btn pri" id="qGo" type="button">Add to routine</button></div>
+</div>
+
+<div class="ov" id="ovSet" hidden>
+  <div class="ov-head"><button class="icon-btn" data-close="ovSet" aria-label="Close"><i data-ic="x"></i></button><h2>Backup and settings</h2><span style="width:44px"></span></div>
+  <div class="ov-body"><div class="ov-in" id="setBody"></div></div>
+</div>
+
+<div class="ov" id="ovLogin" hidden style="z-index:90">
+  <div class="ov-body"><form class="ov-in login" id="loginForm">
+    <h1>Yoga flow practice</h1>
+    <p class="hint">Sign in to open your flows, routines and history.</p>
+    <label class="f">Email<input id="lEmail" type="email" autocomplete="username" inputmode="email" autocapitalize="off" required></label>
+    <label class="f">Password<input id="lPass" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="lErr" role="alert" hidden></p>
+    <button class="btn pri" type="submit" id="lGo">Sign in</button>
+  </form></div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
