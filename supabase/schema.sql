@@ -12,6 +12,9 @@ create table if not exists public.docs (
 
 alter table public.docs enable row level security;
 
+-- Let signed-in users use the table through the API (the policies below still limit them to their own rows).
+grant select, insert, update, delete on public.docs to authenticated;
+
 create policy "read own docs"   on public.docs for select to authenticated
   using (user_id = (select auth.uid()));
 create policy "insert own docs" on public.docs for insert to authenticated

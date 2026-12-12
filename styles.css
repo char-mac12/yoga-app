@@ -2,21 +2,21 @@
 :root{color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}body{margin:0;font:14px system-ui}[hidden]{display:none!important}img{max-width:100%}
 /* Layout: one phone-width column, bottom tab bar, full-screen sheets for editing and practice. The routine builder shows each flow's start and end position on a dashed "mat line" between rows. */
 :root{
-  --axis:#B7C1BC;--s1:#257de0;--s2:#f47230;--bg:#F2F4F1;--surface:#FFFFFF;--surface2:#E7ECE8;--ink:#17211F;--ink2:#56635F;--line:#D3DBD6;
-  --accent:#2C6E63;--accent-ink:#FFFFFF;--accent-soft:#D8EAE4;--warn:#8F4408;--warn-soft:#F7E5D0;--danger:#B3261E;
-  --h1:#CFE5DE;--h2:#9ACBBF;--h3:#5FA898;--h4:#2C6E63;
-  --display:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --axis:#BDCBB4;--s1:#257de0;--s2:#f47230;--bg:#EEF3E7;--surface:#FAFCF6;--surface2:#E1EBD8;--ink:#1B2B20;--ink2:#506556;--line:#CAD8C1;
+  --accent:#3C7A4E;--accent-ink:#FFFFFF;--accent-soft:#DAEBD2;--warn:#8F4408;--warn-soft:#F7E5D0;--danger:#B3261E;
+  --h1:#D5E8CB;--h2:#A6D09A;--h3:#6BAB74;--h4:#3C7A4E;
+  --display:'Fraunces','Iowan Old Style',Georgia,system-ui,-apple-system,'Segoe UI',sans-serif;
   --body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --r:14px;
+  --r:18px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --axis:#3F5552;--s1:#338ced;--s2:#e76624;--bg:#0E1514;--surface:#162120;--surface2:#1F2D2B;--ink:#E6EFEC;--ink2:#9DB0AB;--line:#2B3C3A;
-  --accent:#7FD1BF;--accent-ink:#08201B;--accent-soft:#1B3A35;--warn:#F0A860;--warn-soft:#3A2A18;--danger:#F2877F;
-  --h1:#1D3A35;--h2:#2B5F56;--h3:#3F8E80;--h4:#7FD1BF;color-scheme:dark}}
+  --axis:#3E5A46;--s1:#338ced;--s2:#e76624;--bg:#0F1A14;--surface:#16251C;--surface2:#203327;--ink:#E4F0E3;--ink2:#9DB9A5;--line:#2D4535;
+  --accent:#8DD39C;--accent-ink:#0B2012;--accent-soft:#1E3C29;--warn:#F0A860;--warn-soft:#3A2A18;--danger:#F2877F;
+  --h1:#1F3B2A;--h2:#2F5F43;--h3:#4B9562;--h4:#8DD39C;color-scheme:dark}}
 :root[data-theme="dark"]{
-  --axis:#3F5552;--s1:#338ced;--s2:#e76624;--bg:#0E1514;--surface:#162120;--surface2:#1F2D2B;--ink:#E6EFEC;--ink2:#9DB0AB;--line:#2B3C3A;
-  --accent:#7FD1BF;--accent-ink:#08201B;--accent-soft:#1B3A35;--warn:#F0A860;--warn-soft:#3A2A18;--danger:#F2877F;
-  --h1:#1D3A35;--h2:#2B5F56;--h3:#3F8E80;--h4:#7FD1BF;color-scheme:dark}
+  --axis:#3E5A46;--s1:#338ced;--s2:#e76624;--bg:#0F1A14;--surface:#16251C;--surface2:#203327;--ink:#E4F0E3;--ink2:#9DB9A5;--line:#2D4535;
+  --accent:#8DD39C;--accent-ink:#0B2012;--accent-soft:#1E3C29;--warn:#F0A860;--warn-soft:#3A2A18;--danger:#F2877F;
+  --h1:#1F3B2A;--h2:#2F5F43;--h3:#4B9562;--h4:#8DD39C;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{background:var(--bg)}
 body{color:var(--ink);font:16px/1.45 var(--body);padding-block:0 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));-webkit-text-size-adjust:100%}
@@ -144,7 +144,7 @@ button.chip{min-height:36px;padding:0 14px;font-size:14px}
 .ring circle{fill:none;stroke-width:9}
 .ring .tr{stroke:var(--surface2)}
 .ring .pg{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
-.ring .dig{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 clamp(40px,14vw,60px)/1 var(--display);font-variant-numeric:tabular-nums}
+.ring .dig{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 clamp(40px,14vw,60px)/1 var(--body);font-variant-numeric:tabular-nums}
 .ring .dig small{font:500 13px var(--body);color:var(--ink2);margin-top:6px;letter-spacing:.04em}
 .ring{container-type:size}
 .ring .dig{font-size:clamp(30px,25cqw,60px)}
@@ -170,7 +170,7 @@ button.chip{min-height:36px;padding:0 14px;font-size:14px}
 .prac-sub{display:flex;gap:10px;justify-content:center}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
-.stat b{display:block;font:700 26px var(--display);font-variant-numeric:tabular-nums}
+.stat b{display:block;font:700 26px var(--body);font-variant-numeric:tabular-nums}
 .stat span{font-size:12px;color:var(--ink2)}
 .hm{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0 18px}
 .hm i{aspect-ratio:1;border-radius:6px;background:var(--surface2)}
@@ -242,3 +242,7 @@ button.chip{min-height:36px;padding:0 14px;font-size:14px}
 .tf .ab{height:8px;border-radius:4px;background:var(--surface2);overflow:hidden}
 .tf .ab i{display:block;height:100%;background:var(--accent);border-radius:4px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* theme button */
+#bTheme .ic{width:20px;height:20px}
+h1,h2,h3{font-weight:600;letter-spacing:-.005em}

@@ -4,7 +4,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rid=p=>p+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
-const ICONS={heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.3a4.3 4.3 0 017.5 2.5C19.5 15.4 12 20 12 20z"/>',heartOn:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.3a4.3 4.3 0 017.5 2.5C19.5 15.4 12 20 12 20z" fill="currentColor"/>',plus:'<path d="M12 5v14M5 12h14"/>',play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',pause:'<path d="M8 5v14M16 5v14" stroke-width="3.5"/>',next:'<path d="M6 5l9 7-9 7zM18 5v14"/>',prev:'<path d="M18 5l-9 7 9 7zM6 5v14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',grip:'<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3.5"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',flow:'<path d="M3 15c3-8 6-8 9 0s6 8 9 0"/>',routine:'<path d="M5 6h14M5 12h14M5 18h9"/>',history:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',vol:'<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 9c1.3 1.5 1.3 4.5 0 6"/>',mute:'<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 9.5l4 5M20 9.5l-4 5"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',copy:'<rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 16V6a2 2 0 012-2h9"/>'};
+const ICONS={heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.3a4.3 4.3 0 017.5 2.5C19.5 15.4 12 20 12 20z"/>',heartOn:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.3a4.3 4.3 0 017.5 2.5C19.5 15.4 12 20 12 20z" fill="currentColor"/>',plus:'<path d="M12 5v14M5 12h14"/>',play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',pause:'<path d="M8 5v14M16 5v14" stroke-width="3.5"/>',next:'<path d="M6 5l9 7-9 7zM18 5v14"/>',prev:'<path d="M18 5l-9 7 9 7zM6 5v14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',gear:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',sun:'<circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>',moon:'<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',grip:'<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3.5"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',flow:'<path d="M3 15c3-8 6-8 9 0s6 8 9 0"/>',routine:'<path d="M5 6h14M5 12h14M5 18h9"/>',history:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',vol:'<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 9c1.3 1.5 1.3 4.5 0 6"/>',mute:'<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 9.5l4 5M20 9.5l-4 5"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',copy:'<rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 16V6a2 2 0 012-2h9"/>'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
 const {POS,AREAS,CATS,mv,BF,BR}=window.YOGA_DATA;  /* built-in content lives in data.js */
 
@@ -531,6 +531,14 @@ $('#flowList').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;i
 $('#routineList').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;if(b.dataset.act==='fav'){toggleFav('routines',b.dataset.id);return}const r=allRoutines().find(x=>x.id===b.dataset.id);if(!r)return;
   if(b.dataset.act==='edit')openRoutineEditor(r.id);else{const fs=routineFlows(r);fs.length?startPractice(fs,r.name,'routine'):toast('This routine has no flows left')}};
 $('#histList').onclick=e=>{const b=e.target.closest('[data-act="hdel"]');if(!b)return;twoStep(b,()=>del('history',b.dataset.id))};
+/* theme: follows the phone until you tap the button, then remembers your choice */
+const sysDark=()=>!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+const curTheme=()=>document.documentElement.getAttribute('data-theme')||(sysDark()?'dark':'light');
+function paintTheme(){const t=curTheme(),b=$('#bTheme');b.innerHTML=ic(t==='dark'?'sun':'moon');b.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme');
+  $$('meta[name="theme-color"]').forEach(m=>{m.content=t==='dark'?'#0F1A14':'#EEF3E7'})}
+$('#bTheme').onclick=()=>{const t=curTheme()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('yoga-theme',t)}catch(e){}paintTheme()};
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintTheme)}catch(e){}
+paintTheme();
 $('#bSettings').onclick=()=>{renderSettings();show('ovSet')};
 $$('[data-close]').forEach(b=>b.onclick=()=>hide(b.dataset.close));
 $('#dEdit').onclick=()=>{hide('ovDetail');openFlowEditor(D)};
@@ -684,7 +692,7 @@ function toLogin(){
 async function enterCloud(sess){
   ST.uid=sess.user.id;ST.email=sess.user.email||'';
   try{await pullAll();ST.mode='cloud';hide('ovLogin');scheduleRender();if(localCount())toast('Earlier data on this device can be copied to your account from Settings.')}
-  catch(e){const er=$('#lErr');er.textContent='Signed in, but your data could not be loaded. Check the database setup and try again.';er.hidden=false;try{await ST.sb.auth.signOut()}catch(x){}}}
+  catch(e){const er=$('#lErr');console.error(e);er.textContent='Signed in, but your data could not be loaded. Check the database setup and try again.'+(e&&(e.code||e.message)?' ('+(e.code?e.code+': ':'')+(e.message||'')+')':'');er.hidden=false;try{await ST.sb.auth.signOut()}catch(x){}}}
 async function connectSupabase(cfg){
   ST.dl=blobDl;ST.sb=window.supabase.createClient(cfg.url,cfg.anonKey);ST.d=emptyD();scheduleRender();
   ST.sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')toLogin()});
