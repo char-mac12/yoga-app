@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Yoga flow practice</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#EEF3E7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1A14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F2F0F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14111F" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Yoga">
-<script>try{var t=localStorage.getItem("yoga-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem("yoga-theme");if(t)document.documentElement.setAttribute("data-theme",t);var pl=localStorage.getItem("yoga-palette");if(pl)document.documentElement.setAttribute("data-palette",pl)}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -21,14 +21,15 @@
 <body>
 <div class="wrap" id="app">
   <header class="top">
-    <h1 id="title">Flows</h1>
-    <span class="store-chip" id="chip"><i></i><span>On this device</span></span>
+    <h1 id="title">Home</h1>
+    <span class="store-chip" id="chip"><i></i><span>This device</span></span>
     <button class="icon-btn" id="bTheme" type="button" aria-label="Switch theme"></button>
     <button class="icon-btn" id="bSettings" aria-label="Backup and settings"><i data-ic="gear"></i></button>
   </header>
   <main>
     <div class="resume" id="resumeBar" hidden></div>
-    <section id="v-flows" aria-label="Flow library">
+    <section id="v-home" aria-label="Home"><div id="homeBody"></div></section>
+    <section id="v-flows" aria-label="Flow library" hidden>
       <div class="tools">
         <input id="q" type="search" placeholder="Search flows, tags, body areas" aria-label="Search flows" autocomplete="off">
         <div class="seg" id="kindSeg" role="group" aria-label="Flow type">
@@ -49,7 +50,8 @@
   <button class="fab" id="fab" type="button"><i data-ic="plus"></i><span id="fabLabel">New flow</span></button>
 </div>
 <nav class="tabs" aria-label="Sections"><div class="in">
-  <button type="button" data-t="flows" aria-current="page"><i data-ic="flow"></i>Flows</button>
+  <button type="button" data-t="home" aria-current="page"><i data-ic="home"></i>Home</button>
+  <button type="button" data-t="flows"><i data-ic="flow"></i>Flows</button>
   <button type="button" data-t="routines"><i data-ic="routine"></i>Routines</button>
   <button type="button" data-t="history"><i data-ic="history"></i>History</button>
 </div></nav>

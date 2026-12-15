@@ -3,7 +3,7 @@
 (()=>{
 'use strict';
 const POS=['Seated','Tabletop','Downward dog','Standing','Forward fold','Kneeling',"Child's pose",'Lying on back','Lying on front','Plank','Cross-legged'];
-const AREAS=['Neck','Shoulders','Arms','Wrists','Chest','Upper back','Spine','Core','Hips','Glutes','Legs','Hamstrings','Calves','Ankles','Full body'];
+const AREAS=['Neck','Shoulders','Arms','Wrists','Hands','Chest','Upper back','Spine','Core','Hips','Glutes','Legs','Hamstrings','Calves','Ankles','Feet','Full body'];
 const CATS=['Warm-up','Sun salutation','Standing','Floor','Balance','Strength','Stretch','Cool-down','Pose','Breath'];
 
 const mv=(name,text,secs,sides)=>({name,text,secs,sides:!!sides});
@@ -78,7 +78,18 @@ F('b-t-tab-seat','Tabletop to seated','Sit back and swing round to sit.','transi
 F('b-t-tab-child',"Tabletop to child's pose",'Sink the hips back.','transition','Tabletop',"Child's pose",'Floor',['Hips','Spine'],['transition'],[mv('Sink back','Send your hips back toward your heels and rest your forehead down.',10)]),
 F('b-t-child-tab',"Child's pose to tabletop",'Rise back onto hands and knees.','transition',"Child's pose",'Tabletop','Floor',['Hips','Spine'],['transition'],[mv('Rise up','Walk your hands in and lift your hips and chest to come back to hands and knees.',10)]),
 F('b-t-seat-stand','Seated to standing','Come up from the floor to stand.','transition','Seated','Standing','Standing',['Legs','Core'],['transition'],[mv('Rise to standing','Come to hands and knees, tuck your toes, lift your hips and walk your feet in. Roll up to stand.',25)]),
-F('b-t-dog-tab','Downward dog to tabletop','Lower the knees to the floor.','transition','Downward dog','Tabletop','Floor',['Shoulders','Core'],['transition'],[mv('Knees down','Lower your knees to the floor and return to hands and knees.',10)])];
+F('b-t-dog-tab','Downward dog to tabletop','Lower the knees to the floor.','transition','Downward dog','Tabletop','Floor',['Shoulders','Core'],['transition'],[mv('Knees down','Lower your knees to the floor and return to hands and knees.',10)]),
+F('b-fingers','Finger and hand stretches','Loosen stiff fingers and hands. Good after typing or gripping.','standalone','Seated','Seated','Stretch',['Hands','Wrists','Arms'],['fingers','desk','gentle'],[
+mv('Fists and stars','Squeeze your hands into soft fists, then spread your fingers wide like stars. Repeat slowly with your breath.',30),
+mv('Finger pulls','Gently draw each finger back with the other hand, one at a time, holding a few breaths on each. Never force it. Change hands halfway.',45,true),
+mv('Prayer stretch','Press your palms together at your chest. Slowly lower your hands, keeping the palms pressed, until you feel a stretch through the wrists and fingers.',30),
+mv('Piano fingers','Wiggle your fingers as if playing piano, then shake your hands out loosely.',20)]),
+F('b-feet','Foot and toe care','Wake up tired feet and ankles with small, slow movements.','standalone','Seated','Seated','Stretch',['Feet','Ankles'],['feet','toes','gentle','desk'],[
+mv('Toe lifts and presses','Plant your feet on the floor. Lift all your toes, then press them down, then lift just your big toes. Repeat slowly.',30),
+mv('Toe spreads','Lift your toes and spread them wide, then let them relax. Repeat with your breath.',30),
+mv('Point and flex','Lift one foot. Point your toes away, then flex them back toward you. Change feet halfway.',40,true),
+mv('Ankle circles','Lift one foot and draw slow circles with it, one way and then the other. Change feet halfway.',40,true),
+mv('Toe pull','Cross one foot over the opposite knee and gently pull your toes back. Hold and breathe. Change feet halfway.',40,true)])];
 const EQ={'b-savasana':['Blanket','Bolster'],'b-bridge':['Block'],'b-strap':['Strap'],'b-bolster':['Bolster']};
 BF.forEach(f=>{f.equipment=EQ[f.id]||[]});
 const BR=[{id:'b-r-morning',name:'Morning wake-up',notes:'Floor, sun salutation, warrior shapes, then a lying wind-down.',builtin:true,items:['b-open','b-sun-a','b-warrior','b-t-stand-seat','b-t-seat-back','b-supine'].map((f,i)=>({uid:'bu'+i,flowId:f}))}];
